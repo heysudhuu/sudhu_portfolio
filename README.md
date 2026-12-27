@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sudhanshu Yadav — Aspiring SQA Engineer Portfolio
 
-## Getting Started
+A modern, responsive personal portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lucide React**, and **shadcn/ui** structure — opening with the **`AnimatorTitlePreloader`** (`21st.dev/@kedhareswer`).
 
-First, run the development server:
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Append `?intro=1` to replay the preloader intro at any time, or click **Replay Intro** in the footer.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where to Edit Your Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All portfolio data lives in typed modules under `src/data/` — no need to touch UI components:
 
-## Learn More
+- `src/data/profile.ts` — Name, bio, education (**6.2 CGPA**), contact links, rotating phrases, resume path.
+- `src/data/skills.ts` — Core technical skills vs. separated SQA learning topics.
+- `src/data/sqaJourney.ts` — Editable Manual & Automation roadmap (`"learning" | "practicing" | "completed"`).
+- `src/data/projects.ts` — Curated real repositories from `github.com/heysudhuu`.
+- `src/data/testingLab.ts` — Honest placeholder slots for future QA reports and test suites.
+- `src/data/certifications.ts` — All **35 unique** verified credentials from LinkedIn.
+- `src/data/achievements.ts` — Future Tech 2024 Top 3 achievement & future honors.
 
-To learn more about Next.js, take a look at the following resources:
+## Adding Your Resume PDF
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Place your updated SQA-focused resume (with matching **6.2 CGPA**) at:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+public/resume.pdf
+```
 
-## Deploy on Vercel
+All **Resume** / **View Resume** buttons already point to `/resume.pdf`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Connecting a Real Contact Form Backend (Optional)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The Contact form intentionally uses a working **`mailto:` fallback** (no fake backend). To connect a real form service later:
+
+- **Formspree:** Replace `handleSubmit` in `src/components/Contact.tsx` with a `POST` request to your Formspree endpoint.
+- **Resend / Supabase:** Add an API route at `src/app/api/contact/route.ts` and configure environment variables in `.env.local` and your host (e.g., Vercel).
+
+## Domain & SEO Configuration
+
+Set your final canonical domain via `NEXT_PUBLIC_SITE_URL` (defaults to `https://sudhu.info`):
+
+```env
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
